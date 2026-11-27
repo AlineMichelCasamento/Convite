@@ -1,0 +1,370 @@
+
+/* ==================================================
+   1. CAPA DE ABERTURA
+================================================== */
+
+.invitation-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image: linear-gradient(
+        45deg,
+        var(--cherry),
+        var(--burgundy),
+        var(--burgundy-dark)
+    );
+
+    transition: opacity 1s ease;
+}
+
+/* Painel central */
+
+.cover-card {
+    position: relative;
+    z-index: 1;
+
+    width: min(500px, 100%);
+    min-height: 300px;
+
+    padding: 45px 80px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: var(--cream);
+    border-radius: 18px;
+
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .12);
+
+    transition:
+        transform 1.1s cubic-bezier(.65, 0, .35, 1),
+        opacity .9s ease;
+}
+
+/* Conteúdo central */
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    text-align: center;
+}
+
+.cover-label {
+    margin-bottom: 12px;
+
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: 3px;
+
+    color: var(--cherry);
+}
+
+/* Noivo e noiva */
+
+.cover-content h1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+
+    font-family: var(--font-title);
+    font-size: 2.5rem;
+    font-weight: 400;
+    line-height: 1.15;
+
+    color: var(--burgundy);
+}
+
+.cover-content h1 span {
+    color: var(--rose);
+    font-style: italic;
+    font-size: 1.8rem;
+}
+
+/* Divisor floral */
+
+.cover-divider {
+    display: block;
+
+    width: 115px;
+    max-height: 50px;
+    height: auto;
+
+    object-fit: contain;
+    margin: 17px auto;
+}
+
+/* Data e texto */
+
+.cover-date {
+    margin-bottom: 8px;
+
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+
+    color: var(--burgundy);
+}
+
+.cover-invitation-text {
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-style: italic;
+
+    color: var(--text);
+}
+
+/* Botão */
+
+.cover-button {
+    margin-top: 28px;
+    padding: 11px 30px;
+
+    border: 1px solid var(--burgundy);
+    border-radius: 30px;
+
+    background: var(--burgundy);
+    color: var(--cream);
+
+    font-family: var(--font-body);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    transition:
+        background .3s ease,
+        color .3s ease;
+}
+
+.cover-button:hover {
+    background: transparent;
+    color: var(--burgundy);
+}
+
+/* Flores laterais */
+
+.cover-flower {
+    position: absolute;
+    top: 50%;
+
+    width: clamp(100px, 16vw, 170px);
+    height: auto;
+
+    object-fit: contain;
+
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+.cover-flower-left {
+    left: -55px;
+}
+
+.cover-flower-right {
+    right: -55px;
+    transform: translateY(-50%) scaleX(-1);
+}
+
+
+/* ==================================================
+   2. TRANSIÇÃO DE ABERTURA
+================================================== */
+
+/* Capa desaparece gradualmente */
+
+.invitation-cover.is-opening {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Painel sobe e diminui levemente */
+
+.invitation-cover.is-opening .cover-card {
+    transform: translateY(-110vh) scale(.96);
+    opacity: 0;
+}
+
+/* Convite inicialmente escondido */
+
+.invitation {
+    opacity: 0;
+    visibility: hidden;
+
+    transition:
+        opacity .9s ease,
+        visibility 0s linear .9s;
+}
+
+/* Entrada do convite */
+
+body.invitation-open .invitation {
+    opacity: 1;
+    visibility: visible;
+
+    transition:
+        opacity 1s ease .25s,
+        visibility 0s;
+}
+
+
+/* ==================================================
+   3. ANIMAÇÃO DAS SEÇÕES
+================================================== */
+
+/* Estado inicial */
+
+.invitation > section {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition:
+        opacity .9s ease,
+        transform 1s cubic-bezier(.2, .7, .2, 1);
+}
+
+/* Quando a seção entra na tela */
+
+.invitation > section.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* ==================================================
+   4. FLORES ANIMADAS NO FUNDO
+================================================== */
+
+.falling-flowers {
+    position: absolute;
+    inset: 0;
+
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.falling-flower {
+    position: absolute;
+    top: -40px;
+
+    color: var(--cherry-light);
+    opacity: 0;
+
+    font-size: 18px;
+
+    animation: flower-fall linear infinite;
+}
+
+@keyframes flower-fall {
+
+    0% {
+        transform: translate3d(0, -30px, 0) rotate(0deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: .65;
+    }
+
+    50% {
+        transform: translate3d(35px, 50vh, 0) rotate(180deg);
+    }
+
+    90% {
+        opacity: .55;
+    }
+
+    100% {
+        transform: translate3d(-25px, 110vh, 0) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+
+/* ==================================================
+   5. RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 600px) {
+
+    .invitation-cover {
+        padding: 18px;
+    }
+
+    .cover-card {
+        width: 100%;
+        min-height: 460px;
+        padding: 40px 35px;
+
+        border-radius: 14px;
+    }
+
+    .cover-content h1 {
+        font-size: 2rem;
+    }
+
+    .cover-content h1 span {
+        font-size: 1.5rem;
+    }
+
+    .cover-divider {
+        width: 100px;
+        margin: 15px auto;
+    }
+
+    .cover-flower {
+        width: 85px;
+    }
+
+    .cover-flower-left {
+        left: -28px;
+    }
+
+    .cover-flower-right {
+        right: -28px;
+    }
+
+    .cover-button {
+        margin-top: 25px;
+    }
+}
+
+
+/* ==================================================
+   6. ACESSIBILIDADE
+================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .invitation-cover,
+    .cover-card,
+    .invitation,
+    .invitation > section {
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .invitation > section {
+        opacity: 1;
+        transform: none;
+    }
+
+    .falling-flower {
+        animation: none !important;
+        display: none;
+    }
+}

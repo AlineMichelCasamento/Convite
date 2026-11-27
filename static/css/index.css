@@ -1,0 +1,1822 @@
+
+/* ==================================================
+   1. VARIÁVEIS E CONFIGURAÇÕES GERAIS
+================================================== */
+
+:root {
+    /* Paleta cereja e bordô */
+    --cream: #F8F1EC;
+    --cream-dark: #EFE3DE;
+
+    --burgundy: #550000;
+    --burgundy-dark: #770000;
+    --cherry: #842D49;
+    --cherry-light: #A64C65;
+
+    --rose: #D8AAB5;
+    --rose-light: #EAD2D8;
+
+    --text: #514047;
+    --white: #FFFDFC;
+
+    /* Dimensões */
+    --panel-width: 520px;
+    --content-width: 1100px;
+
+    /* Fontes */
+    --font-title: 'Playfair Display', serif;
+    --font-body: 'DM Sans', sans-serif;
+
+    /* Sombras */
+    --panel-shadow: 0 8px 25px rgba(64, 21, 37, .12);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.7;
+}
+
+img {
+    max-width: 100%;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-title);
+    font-weight: 400;
+    color: var(--burgundy);
+}
+
+h2 {
+    font-size: 2.1rem;
+    line-height: 1.3;
+}
+
+h3 {
+    font-size: 1.35rem;
+    line-height: 1.4;
+}
+
+p {
+    font-size: .92rem;
+}
+
+section {
+    width: 100%;
+    padding: 55px 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.invitation {
+    width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Elementos de títulos compartilhados */
+
+.eyebrow {
+    margin-bottom: 10px;
+    color: var(--cherry);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+
+/* ==================================================
+   2. CAPA DE ABERTURA
+================================================== */
+
+.invitation-cover {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 25px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background:
+        linear-gradient(135deg, var(--burgundy-dark), var(--cherry), var(--burgundy));
+}
+
+.cover-card {
+    position: relative;
+    width: min(520px, 100%);
+    min-height: 570px;
+    padding: 55px 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    background: var(--cream);
+    border: 1px solid rgba(255, 255, 255, .5);
+    border-radius: 5px;
+
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .2);
+}
+
+.cover-content {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    text-align: center;
+}
+
+.cover-label {
+    margin-bottom: 20px;
+
+    color: var(--cherry);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: 4px;
+}
+
+.cover-content h1 {
+    font-size: clamp(2.5rem, 8vw, 3.6rem);
+    line-height: 1.2;
+    color: var(--burgundy);
+}
+
+.cover-content h1 span {
+    color: var(--cherry-light);
+    font-style: italic;
+}
+
+.cover-divider {
+    width: 110px;
+    height: auto;
+    margin: 25px 0;
+    object-fit: contain;
+}
+
+.cover-date {
+    color: var(--cherry);
+    font-size: .75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.cover-invitation-text {
+    margin-top: 25px;
+    color: var(--text);
+    font-family: var(--font-title);
+    font-size: 1rem;
+    font-style: italic;
+}
+
+.cover-button {
+    margin-top: 30px;
+    padding: 13px 32px;
+
+    border: none;
+    border-radius: 3px;
+
+    background: var(--burgundy);
+    color: var(--cream);
+
+    font-family: var(--font-body);
+    font-size: .8rem;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background .3s ease, transform .3s ease;
+}
+
+.cover-button:hover {
+    background: var(--cherry);
+    transform: translateY(-2px);
+}
+
+.cover-flower {
+    position: absolute;
+    z-index: 1;
+
+    width: 180px;
+    height: auto;
+
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.cover-flower-left {
+    left: -65px;
+    bottom: -20px;
+}
+
+.cover-flower-right {
+    right: -65px;
+    top: -20px;
+    transform: scaleX(-1);
+}
+
+
+/* ==================================================
+   3. CAPA PRINCIPAL
+================================================== */
+
+.hero {
+    gap: 48px;
+    padding-top: 65px;
+    padding-bottom: 65px;
+    background: transparent;
+}
+
+.hero-intro {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-floral-divider {
+    display: block;
+    width: 75px;
+    max-height: 45px;
+    margin-bottom: 15px;
+    object-fit: contain;
+}
+
+.hero-title {
+    margin-bottom: 25px;
+
+    color: var(--burgundy);
+    font-family: var(--font-body);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+}
+
+.hero-photo {
+    width: min(600px, 100%);
+    height: 450px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.hero-photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero-names {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    margin-top: 30px;
+}
+
+.hero-names h1 {
+    margin: 0;
+    color: var(--burgundy);
+    font-size: 2.7rem;
+    line-height: 1.15;
+}
+
+.hero-names span {
+    color: var(--cherry-light);
+    font-family: var(--font-title);
+    font-size: 1.5rem;
+    font-style: italic;
+    line-height: 1.5;
+}
+
+
+/* ==================================================
+   4. PAINÉIS PRINCIPAIS
+================================================== */
+
+/*
+   Os painéis principais utilizam a mesma largura.
+   Para alterar todos de uma vez, ajuste --panel-width
+   no início do arquivo.
+*/
+
+.hero-panel,
+.reception-panel,
+.program-panel,
+.event-info-panel {
+    width: min(var(--panel-width), calc(100vw - 40px));
+    border-radius: 10px;
+    box-shadow: var(--panel-shadow);
+}
+
+/* Painel principal */
+
+.hero-panel {
+    position: relative;
+    min-height: 480px;
+    padding: 65px 55px 85px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+
+    background: var(--burgundy);
+    color: var(--cream);
+}
+
+.hero-panel-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 340px;
+
+    text-align: center;
+}
+
+.hero-panel .hero-description {
+    max-width: 450px;
+    margin: 0 auto 20px;
+
+    color: var(--cream);
+    font-size: .92rem;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+.hero-panel .hero-message {
+    margin-top: 25px;
+
+    color: var(--rose-light);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-style: italic;
+}
+
+/* Informações do evento no painel */
+
+.hero-event-info {
+    margin-top: 35px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+}
+
+.hero-event-date,
+.hero-event-location {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero-event-date span,
+.hero-event-location span {
+    color: var(--cream);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.hero-event-location small {
+    margin-top: 3px;
+    color: var(--rose-light);
+    font-size: .8rem;
+    font-weight: 400;
+}
+
+.hero-event-divider {
+    width: 45px;
+    height: 1px;
+    margin: 5px 0;
+    background: var(--rose);
+}
+
+/* Horários opcionais */
+
+.hero-event-times {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 10px;
+}
+
+.hero-event-times div:not(.hero-time-separator) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+}
+
+.hero-event-times strong {
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 1.8rem;
+    font-weight: 400;
+}
+
+.hero-event-times span {
+    color: var(--rose-light);
+    font-size: .8rem;
+}
+
+.hero-time-separator {
+    width: 1px;
+    height: 38px;
+    background: var(--rose);
+}
+
+
+/* ==================================================
+   5. ELEMENTOS FLORAIS
+================================================== */
+
+.hero-panel-flower,
+.reception-flower,
+.program-flower {
+    position: absolute;
+    z-index: 1;
+
+    height: auto;
+    object-fit: contain;
+
+    pointer-events: none;
+}
+
+/* Painel principal */
+
+.hero-panel-flower-left {
+    width: 235px;
+    left: -115px;
+    bottom: 20px;
+}
+
+.hero-panel-flower-right {
+    width: 175px;
+    right: -80px;
+    top: 95px;
+    transform: scaleX(-1);
+}
+
+
+/* ==================================================
+   6. GALERIA DE FOTOS
+================================================== */
+
+.photo-gallery {
+    position: relative;
+    min-height: 580px;
+    padding: 60px 25px 45px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    overflow: hidden;
+}
+
+.gallery-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.gallery-heading .eyebrow {
+    margin-bottom: 5px;
+}
+
+.gallery-heading h2 {
+    margin-bottom: 8px;
+    color: var(--burgundy);
+    font-size: 2rem;
+}
+
+.gallery-divider {
+    width: 75px;
+    height: auto;
+    object-fit: contain;
+}
+
+.gallery-container {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    height: 380px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    perspective: 1200px;
+}
+
+.gallery-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+
+    transform-style: preserve-3d;
+    isolation: isolate;
+}
+
+.gallery-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: clamp(190px, 32vw, 270px);
+    height: 340px;
+
+    overflow: hidden;
+    border-radius: 10px;
+
+    background: var(--cream-dark);
+    box-shadow: 0 12px 30px rgba(64, 21, 37, .15);
+
+    transform-style: preserve-3d;
+
+    transition:
+        transform .7s cubic-bezier(.2, .7, .2, 1),
+        opacity .7s ease,
+        filter .7s ease;
+
+    opacity: 0;
+    pointer-events: none;
+}
+
+.gallery-card img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Foto central */
+
+.gallery-card.is-center {
+    z-index: 30;
+    opacity: 1;
+
+    transform:
+        translate(-50%, -50%)
+        scale(1)
+        rotateY(0deg);
+
+    filter: brightness(1);
+    pointer-events: auto;
+}
+
+/* Foto lateral esquerda */
+
+.gallery-card.is-left-1 {
+    z-index: 10;
+    opacity: 1;
+
+    transform:
+        translate(calc(-50% - clamp(115px, 25vw, 185px)), -46%)
+        scale(.82)
+        rotateY(18deg);
+
+    filter: brightness(1);
+}
+
+/* Foto lateral direita */
+
+.gallery-card.is-right-1 {
+    z-index: 10;
+    opacity: 1;
+
+    transform:
+        translate(calc(-50% + clamp(115px, 25vw, 185px)), -46%)
+        scale(.82)
+        rotateY(-18deg);
+
+    filter: brightness(1);
+}
+
+/* Fotos distantes */
+
+.gallery-card.is-left-2 {
+    z-index: 5;
+    opacity: 1;
+
+    transform:
+        translate(calc(-50% - clamp(220px, 42vw, 310px)), -38%)
+        scale(.65)
+        rotateY(25deg);
+
+    filter: brightness(1);
+}
+
+.gallery-card.is-right-2 {
+    z-index: 5;
+    opacity: 1;
+
+    transform:
+        translate(calc(-50% + clamp(220px, 42vw, 310px)), -38%)
+        scale(.65)
+        rotateY(-25deg);
+
+    filter: brightness(1);
+}
+
+/* Fotos ocultas */
+
+.gallery-card.is-hidden {
+    z-index: 0;
+    opacity: 0;
+
+    transform:
+        translate(-50%, -50%)
+        scale(.5);
+
+    pointer-events: none;
+}
+
+
+/* ==================================================
+   7. CONTROLES DA GALERIA
+================================================== */
+
+.gallery-arrow {
+    position: absolute;
+    z-index: 40;
+    top: 50%;
+
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: rgba(234, 210, 216, .95);
+    color: var(--burgundy);
+
+    font-size: 1rem;
+    cursor: pointer;
+
+    transform: translateY(-50%);
+
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+.gallery-arrow:hover {
+    background: var(--rose);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.gallery-prev {
+    left: 10px;
+}
+
+.gallery-next {
+    right: 10px;
+}
+
+/* Indicadores */
+
+.gallery-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    margin-top: 15px;
+}
+
+.gallery-dot {
+    width: 8px;
+    height: 8px;
+
+    padding: 0;
+    border: none;
+    border-radius: 20px;
+
+    background: var(--rose);
+    opacity: .7;
+
+    cursor: pointer;
+
+    transition:
+        width .3s ease,
+        opacity .3s ease,
+        background .3s ease;
+}
+
+.gallery-dot.is-active {
+    width: 25px;
+    background: var(--burgundy);
+    opacity: 1;
+}
+
+
+/* ==================================================
+   8. RECEPÇÃO E CERIMÔNIA
+================================================== */
+
+.reception {
+    padding-top: 45px;
+    padding-bottom: 60px;
+    background: transparent;
+}
+
+.reception-panel {
+    position: relative;
+    min-height: 620px;
+    padding: 35px 35px 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+
+    overflow: visible;
+
+    background: var(--burgundy);
+}
+
+.reception-panel-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    color: var(--cream);
+    text-align: center;
+}
+
+/* Título */
+
+.reception-title {
+    margin-bottom: 22px;
+
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+
+/* Dia da semana */
+
+.reception-weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    margin-bottom: 20px;
+
+    color: var(--rose-light);
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+/* Data */
+
+.reception-date {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.reception-day {
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.reception-date-details {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 7px;
+
+    padding-left: 12px;
+    border-left: 1px solid var(--rose);
+
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: .95rem;
+}
+
+/* Horários */
+
+.reception-schedule {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+
+    margin-top: 30px;
+}
+
+.reception-schedule div:not(.reception-schedule-divider) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.reception-schedule span {
+    color: var(--rose-light);
+    font-size: .65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.reception-schedule strong {
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 1.2rem;
+    font-weight: 400;
+}
+
+.reception-schedule-divider {
+    width: 1px;
+    height: 35px;
+    background: var(--rose);
+}
+
+/* Contagem regressiva */
+
+.reception-countdown-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 28px;
+}
+
+.countdown-label {
+    color: var(--rose-light);
+    font-family: var(--font-title);
+    font-size: .85rem;
+}
+
+.reception-countdown {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+
+    color: var(--rose-light);
+    font-size: .8rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.reception-countdown span {
+    margin-left: 5px;
+    color: var(--cream);
+    font-weight: 700;
+}
+
+/* Calendário */
+
+.reception-calendar {
+    width: min(350px, 100%);
+    height: 260px;
+
+    margin-top: 25px;
+    padding: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.reception-calendar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Florais */
+
+.reception-flower-left {
+    width: 210px;
+    left: -115px;
+    top: 175px;
+}
+
+.reception-flower-right {
+    width: 195px;
+    right: -95px;
+    bottom: -25px;
+    transform: scaleX(-1);
+}
+
+
+/* ==================================================
+   9. PROGRAMA DO DIA
+================================================== */
+
+.program {
+    padding-top: 55px;
+    padding-bottom: 55px;
+    background: transparent;
+}
+
+.program-panel {
+    position: relative;
+    min-height: 375px;
+    padding: 35px 40px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: visible;
+
+    background: var(--burgundy);
+}
+
+.program-content {
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    max-width: 430px;
+}
+
+/* Título */
+
+.program-title {
+    margin-bottom: 30px;
+
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Linha do tempo */
+
+.program-timeline {
+    position: relative;
+    width: 100%;
+}
+
+.program-timeline::before {
+    content: "";
+
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 32%;
+
+    width: 1px;
+    background: var(--rose);
+}
+
+/* Atividades */
+
+.program-item {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 27% 10% 63%;
+    align-items: center;
+
+    min-height: 50px;
+}
+
+/* Horários */
+
+.program-time {
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: .95rem;
+    text-align: center;
+}
+
+/* Marcadores */
+
+.program-dot {
+    position: relative;
+    z-index: 1;
+
+    justify-self: center;
+
+    width: 9px;
+    height: 9px;
+
+    border: 1px solid var(--rose);
+    border-radius: 50%;
+
+    background: var(--cream);
+}
+
+/* Descrições */
+
+.program-description {
+    padding-left: 15px;
+
+    color: var(--rose-light);
+    font-family: var(--font-title);
+    font-size: .82rem;
+    text-align: left;
+}
+
+/* Floral */
+
+.program-flower {
+    width: 200px;
+    right: -95px;
+    top: -15px;
+}
+
+
+/* ==================================================
+   10. DRESS CODE
+================================================== */
+
+.program-dress-code {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-top: 30px;
+
+    text-align: center;
+}
+
+.program-dress-code h2 {
+    margin-bottom: 5px;
+
+    color: var(--burgundy);
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.program-dress-code p {
+    margin-bottom: 18px;
+
+    color: var(--text);
+    font-family: var(--font-title);
+    font-size: .95rem;
+}
+
+/* Paleta */
+
+.dress-color-palette {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.dress-color {
+    width: 36px;
+    height: 36px;
+
+    border: 1px solid rgba(64, 21, 37, .15);
+    border-radius: 50%;
+
+    box-shadow: 0 3px 7px rgba(64, 21, 37, .12);
+}
+
+/* Tons da paleta */
+
+.color-1 { background: #770000; }
+.color-2 { background: #550000; }
+.color-3 { background: #400000; }
+.color-4 { background: #ffffff; }
+
+
+
+/* ==================================================
+   11. LOCAL, RECEPÇÃO E ORGANIZAÇÃO DAS MESAS
+================================================== */
+
+.event-info {
+    padding-top: 50px;
+    padding-bottom: 65px;
+    background: transparent;
+}
+
+.event-info-heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.event-info-heading h2 {
+    color: var(--burgundy);
+    font-size: 2rem;
+}
+
+.event-info-divider {
+    width: 75px;
+    height: auto;
+    margin-top: 12px;
+    object-fit: contain;
+}
+
+/* Painel unificado */
+
+.event-info-panel {
+    padding: 35px 40px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    background: var(--burgundy);
+    color: var(--cream);
+}
+
+/* Local */
+
+.event-venue {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.card-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.event-venue h3,
+.event-reception h3,
+.event-seating h3 {
+    margin-bottom: 8px;
+    color: var(--cream);
+    font-family: var(--font-title);
+    font-size: 1.35rem;
+    font-weight: 500;
+}
+
+.card-description {
+    margin-bottom: 15px;
+    color: var(--rose-light);
+    font-size: .85rem;
+}
+
+/* Divisórias */
+
+.event-info-divider-horizontal {
+    width: 65%;
+    height: 1px;
+    margin: 25px 0;
+
+    background: var(--rose);
+    opacity: .65;
+}
+
+/* Textos */
+
+.event-reception,
+.event-seating {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+
+.event-reception p,
+.event-seating p {
+    margin-bottom: 13px;
+
+    color: var(--cream);
+    font-size: .85rem;
+    line-height: 1.8;
+}
+
+.event-info-closing {
+    margin-top: 18px;
+
+    color: var(--rose-light) !important;
+    font-family: var(--font-title);
+    font-size: 1rem !important;
+    font-style: italic;
+}
+
+
+/* ==================================================
+   12. BOTÕES
+================================================== */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px 22px;
+
+    border: 1px solid transparent;
+    border-radius: 3px;
+
+    font-size: .82rem;
+    font-weight: 600;
+    text-decoration: none;
+
+    transition:
+        background .3s ease,
+        color .3s ease,
+        border-color .3s ease,
+        transform .3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    background: var(--cream);
+    color: var(--burgundy);
+}
+
+.btn-primary:hover {
+    background: var(--rose-light);
+}
+
+.btn-secondary {
+    border-color: var(--rose);
+    background: transparent;
+    color: var(--cream);
+}
+
+.btn-secondary:hover {
+    background: var(--cherry);
+    border-color: var(--cherry);
+}
+
+
+/* ==================================================
+   13. CONFIRMAÇÃO
+================================================== */
+
+.confirmation {
+    min-height: 100vh;
+    padding: 65px 25px 45px;
+
+    background: var(--burgundy-dark);
+    color: var(--cream);
+}
+
+.confirmation h2 {
+    color: var(--cream);
+}
+
+.confirmation .eyebrow {
+    color: var(--rose);
+}
+
+.action-buttons {
+    max-width: 500px;
+    margin: 30px auto 0;
+
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.confirmation .btn-primary {
+    background: var(--cream);
+    color: var(--burgundy);
+}
+
+.confirmation .btn-secondary {
+    border-color: var(--rose);
+    color: var(--cream);
+}
+
+.confirmation .btn-secondary:hover {
+    background: var(--cherry);
+}
+
+.confirmation-signature {
+    margin-top: 45px;
+    text-align: center;
+}
+
+.confirmation-signature p {
+    margin-bottom: 5px;
+    color: var(--rose-light);
+    font-size: .85rem;
+}
+
+.confirmation-signature h2 {
+    margin: 0;
+    color: var(--cream);
+    font-size: 2rem;
+    font-style: italic;
+}
+
+
+/* ==================================================
+   14. RESPONSIVIDADE
+================================================== */
+
+@media (max-width: 700px) {
+
+    section {
+        padding: 45px 20px;
+    }
+
+    /* Capa */
+
+    .cover-card {
+        min-height: 490px;
+        padding: 45px 20px;
+    }
+
+    .cover-flower {
+        width: 135px;
+    }
+
+    .cover-flower-left {
+        left: -50px;
+        bottom: -10px;
+    }
+
+    .cover-flower-right {
+        right: -50px;
+        top: -10px;
+    }
+
+    /* Hero */
+
+    .hero {
+        gap: 40px;
+        padding-top: 45px;
+        padding-bottom: 50px;
+    }
+
+    .hero-floral-divider {
+        width: 65px;
+    }
+
+    .hero-title {
+        font-size: .68rem;
+        letter-spacing: 3px;
+        margin-bottom: 22px;
+    }
+
+    .hero-photo {
+        width: 100%;
+        max-width: 400px;
+        height: 300px;
+    }
+
+    .hero-names {
+        margin-top: 25px;
+    }
+
+    .hero-names h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-panel {
+        min-height: 430px;
+        padding: 55px 25px 85px;
+    }
+
+    .hero-panel .hero-description {
+        font-size: .85rem;
+        line-height: 1.8;
+    }
+
+    .hero-panel .hero-message {
+        font-size: .95rem;
+    }
+
+    .hero-event-info {
+        margin-top: 28px;
+    }
+
+    .hero-panel-flower-left {
+        width: 155px;
+        left: -55px;
+        bottom: 15px;
+    }
+
+    .hero-panel-flower-right {
+        width: 115px;
+        right: -35px;
+        top: 85px;
+    }
+
+    /* Galeria */
+
+    .photo-gallery {
+        min-height: 500px;
+        padding: 45px 10px 35px;
+    }
+
+    .gallery-heading {
+        margin-bottom: 20px;
+    }
+
+    .gallery-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .gallery-container {
+        height: 310px;
+    }
+
+    .gallery-card {
+        width: clamp(170px, 48vw, 210px);
+        height: 260px;
+    }
+
+    .gallery-card.is-left-1 {
+        transform:
+            translate(calc(-50% - clamp(125px, 40vw, 155px)), -45%)
+            scale(.65)
+            rotateY(18deg);
+    }
+
+    .gallery-card.is-right-1 {
+        transform:
+            translate(calc(-50% + clamp(125px, 40vw, 155px)), -45%)
+            scale(.65)
+            rotateY(-18deg);
+    }
+
+    .gallery-card.is-left-2 {
+        transform:
+            translate(calc(-50% - 205px), -38%)
+            scale(.55)
+            rotateY(25deg);
+    }
+
+    .gallery-card.is-right-2 {
+        transform:
+            translate(calc(-50% + 205px), -38%)
+            scale(.55)
+            rotateY(-25deg);
+    }
+
+    .gallery-arrow {
+        width: 32px;
+        height: 32px;
+    }
+
+    .gallery-prev {
+        left: 5px;
+    }
+
+    .gallery-next {
+        right: 5px;
+    }
+
+    /* Recepção */
+
+    .reception {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+
+    .reception-panel {
+        min-height: 590px;
+        padding: 30px 20px 25px;
+    }
+
+    .reception-title {
+        font-size: .9rem;
+    }
+
+    .reception-calendar {
+        width: min(280px, 100%);
+        height: 225px;
+    }
+
+    .reception-flower-left {
+        width: 155px;
+        left: -65px;
+        top: 190px;
+    }
+
+    .reception-flower-right {
+        width: 145px;
+        right: -60px;
+        bottom: -20px;
+    }
+
+    /* Programa */
+
+    .program {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .program-panel {
+        min-height: 350px;
+        padding: 30px 20px;
+    }
+
+    .program-title {
+        font-size: 1rem;
+        margin-bottom: 25px;
+    }
+
+    .program-item {
+        min-height: 48px;
+        grid-template-columns: 27% 10% 63%;
+    }
+
+    .program-time {
+        font-size: .85rem;
+    }
+
+    .program-description {
+        padding-left: 10px;
+        font-size: .72rem;
+    }
+
+    .program-flower {
+        width: 145px;
+        right: -60px;
+        top: -45px;
+    }
+
+    .program-dress-code {
+        margin-top: 25px;
+    }
+
+    .dress-color-palette {
+        gap: 12px;
+    }
+
+    .dress-color {
+        width: 32px;
+        height: 32px;
+    }
+
+    /* Informações do evento */
+
+    .event-info {
+        padding-top: 40px;
+        padding-bottom: 50px;
+    }
+
+    .event-info-heading h2 {
+        font-size: 1.7rem;
+    }
+
+    .event-info-panel {
+        padding: 30px 23px;
+    }
+
+    .event-info-divider-horizontal {
+        width: 75%;
+        margin: 22px 0;
+    }
+
+    .event-reception p,
+    .event-seating p {
+        font-size: .82rem;
+    }
+
+    /* Confirmação */
+
+    .confirmation {
+        min-height: auto;
+        padding: 55px 25px 40px;
+    }
+
+    .action-buttons {
+        flex-direction: column;
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .confirmation-signature {
+        margin-top: 40px;
+    }
+
+    .confirmation-signature h2 {
+        font-size: 1.8rem;
+    }
+}
+
+
+/* ==================================================
+   15. TELAS MUITO PEQUENAS
+================================================== */
+
+@media (max-width: 380px) {
+
+    .hero-panel {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .hero-panel-flower-left {
+        width: 130px;
+        left: -45px;
+        bottom: 15px;
+    }
+
+    .hero-panel-flower-right {
+        width: 95px;
+        right: -25px;
+        top: 90px;
+    }
+
+    .gallery-container {
+        height: 285px;
+    }
+
+    .gallery-card {
+        width: 165px;
+        height: 245px;
+    }
+
+    .gallery-card.is-left-1 {
+        transform:
+            translate(calc(-50% - 115px), -45%)
+            scale(.62)
+            rotateY(18deg);
+    }
+
+    .gallery-card.is-right-1 {
+        transform:
+            translate(calc(-50% + 115px), -45%)
+            scale(.62)
+            rotateY(-18deg);
+    }
+
+    .gallery-card.is-left-2 {
+        transform:
+            translate(calc(-50% - 175px), -38%)
+            scale(.5)
+            rotateY(25deg);
+    }
+
+    .gallery-card.is-right-2 {
+        transform:
+            translate(calc(-50% + 175px), -38%)
+            scale(.5)
+            rotateY(-25deg);
+    }
+
+    .reception-panel {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+    .reception-calendar {
+        height: 205px;
+    }
+
+    .reception-countdown {
+        font-size: .7rem;
+        gap: 2px;
+    }
+
+    .reception-flower-left {
+        width: 125px;
+        left: -50px;
+    }
+
+    .reception-flower-right {
+        width: 120px;
+        right: -50px;
+    }
+
+    .program-panel {
+        padding: 28px 12px;
+    }
+
+    .program-item {
+        grid-template-columns: 26% 10% 64%;
+    }
+
+    .program-time {
+        font-size: .78rem;
+    }
+
+    .program-description {
+        padding-left: 8px;
+        font-size: .68rem;
+    }
+
+    .program-flower {
+        width: 115px;
+        right: -45px;
+        top: -40px;
+    }
+
+    .dress-color-palette {
+        gap: 9px;
+    }
+
+    .dress-color {
+        width: 29px;
+        height: 29px;
+    }
+}
+
+
+/* ==================================================
+   16. TELAS GRANDES
+================================================== */
+
+@media (min-width: 1200px) {
+
+    section {
+        padding-top: 45px;
+        padding-bottom: 45px;
+    }
+
+    .hero {
+        padding-top: 55px;
+        padding-bottom: 55px;
+        gap: 40px;
+    }
+
+    .hero-photo {
+        height: 420px;
+    }
+
+    .photo-gallery {
+        min-height: 530px;
+        padding-top: 45px;
+        padding-bottom: 35px;
+    }
+
+    .reception {
+        padding-top: 35px;
+        padding-bottom: 40px;
+    }
+
+    .program {
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+
+    .event-info {
+        padding-top: 35px;
+        padding-bottom: 45px;
+    }
+}
